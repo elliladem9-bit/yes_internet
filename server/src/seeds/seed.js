@@ -17,6 +17,7 @@ import { Payment } from '../models/Payment.js';
 import { Recommendation } from '../models/Recommendation.js';
 import { Review } from '../models/Review.js';
 import { User } from '../models/User.js';
+import { seedSamplePromotions } from './samplePromotions.js';
 import {
   TND_PER_LEGACY_EUR,
   buildSampleFlights,
@@ -103,7 +104,6 @@ const legacyCurrencyMigration = async () => {
   };
 };
 
-const reviewRatings = [5, 4, 5];
 const reviewTexts = [
   {
     lang: 'fr',
@@ -786,7 +786,6 @@ const runSeed = async () => {
     }
     console.log(`[Seed] Destinations ready: ${destMap.size}`);
 
-    // Offers (TND pricing)
     const offersData = buildOffersForDestinations(destMap, admin._id);
     const offerMap = new Map();
     for (const o of offersData) {
@@ -805,7 +804,13 @@ const runSeed = async () => {
     }
     console.log(`[Seed] Offers ready: ${offerMap.size}`);
 
-    // Hotels, rooms and images (26 real-world hotels with real addresses and coordinates)
+    const promotionsSeed = await seedSamplePromotions({ createdBy: admin._id });
+    console.log(
+      promotionsSeed.skipped
+        ? '[Seed] Promotional bar already has entries, sample promotions skipped.'
+        : `[Seed] Sample promotions inserted: ${promotionsSeed.inserted}`
+    );
+
     const hotelMap = new Map();
     for (let i = 0; i < sampleHotels.length; i += 1) {
       const h = sampleHotels[i];
@@ -815,7 +820,8 @@ const runSeed = async () => {
         continue;
       }
       const images = hotelImagesForIndex(i);
-      const { rooms, destinationSlug, ...hotelFields } = h;
+      const { rooms, ...hotelFields } = h;
+      delete hotelFields.destinationSlug;
       const hotelDoc = await Hotel.findOneAndUpdate(
         { slug: h.slug },
         {
@@ -855,7 +861,6 @@ const runSeed = async () => {
     }
     console.log(`[Seed] Hotels ready: ${hotelMap.size}`);
 
-    // Airlines
     const airlineByCode = new Map();
     for (const a of sampleAirlines) {
       const doc = await Airline.findOneAndUpdate(
@@ -876,7 +881,6 @@ const runSeed = async () => {
       console.log(`[Seed] Demo flights created: ${flights.length}`);
     }
 
-    // Reviews (3 per hotel, trilingual) and coherent hotel rating aggregates
     if ((await Review.countDocuments({ isSampleData: true })) === 0) {
       const reviewAuthors = [
         { user: client1, text: reviewTexts[0] },
@@ -919,7 +923,6 @@ const runSeed = async () => {
       }
     }
 
-    // Favorites for the demo client
     const favoriteSeeds = [
       ['hotel', hotelMap.get('la-badira-hammamet')?.hotel._id],
       ['hotel', hotelMap.get('le-meurice-paris')?.hotel._id],

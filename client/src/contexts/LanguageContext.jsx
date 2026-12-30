@@ -15,7 +15,7 @@ export const LanguageProvider = ({ children }) => {
     try {
       localStorage.setItem('yi_lang', language);
     } catch {
-      // ignore storage errors
+      // Storage may be unavailable in private browsing mode.
     }
   }, [language, isRTL]);
 

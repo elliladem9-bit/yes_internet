@@ -49,10 +49,8 @@ export const handleChatMessage = async ({
     });
   }
 
-  // 1. Retrieve live verified records from MongoDB
   const context = await retrieveGroundedContext({ message, language: lang });
 
-  // 2. Append user message
   conversation.messages.push({
     role: 'user',
     content: message,
@@ -117,7 +115,6 @@ export const handleChatMessage = async ({
   conversation.lastMessageAt = new Date();
   await conversation.save();
 
-  // 4. Persist normalized ChatMessages collection (for audit & future analytics)
   try {
     await ChatMessage.insertMany([
       {

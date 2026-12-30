@@ -77,7 +77,6 @@ export const OffersPage = () => {
         <p className="mt-1.5 text-sm text-slate-600">{t('offers.subtitle')}</p>
       </div>
 
-      {/* Filters */}
       <div className="card-surface mb-8 p-4 sm:p-5">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <div className="relative lg:col-span-2">

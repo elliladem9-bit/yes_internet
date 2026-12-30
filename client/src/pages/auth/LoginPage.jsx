@@ -85,7 +85,6 @@ export const LoginPage = () => {
           </Link>
         </p>
 
-        {/* Quick demo credential buttons */}
         <div className="mt-6 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4">
           <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-500">
             <Sparkles className="h-3.5 w-3.5 text-brand-amber" />

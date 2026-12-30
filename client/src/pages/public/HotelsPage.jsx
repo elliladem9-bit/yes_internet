@@ -223,7 +223,6 @@ export const HotelsPage = () => {
 
   return (
     <div className="min-h-screen bg-brand-surface">
-      {/* Header band */}
       <section className="relative overflow-hidden bg-brand-navy py-12 text-white">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-25"
@@ -380,7 +379,6 @@ export const HotelsPage = () => {
         </div>
 
         <div className="grid gap-6 lg:grid-cols-12">
-          {/* Filters */}
           <aside className={`${showFilters ? 'block' : 'hidden'} lg:col-span-3 lg:block`}>
             <div className="card-surface sticky top-24 space-y-5 p-5">
               <div className="flex items-center justify-between">
@@ -495,7 +493,6 @@ export const HotelsPage = () => {
             </div>
           </aside>
 
-          {/* Results */}
           <div className={`${showMap ? 'lg:col-span-5' : 'lg:col-span-9'} space-y-5`}>
             {loading ? (
               <Spinner />
@@ -550,7 +547,6 @@ export const HotelsPage = () => {
             )}
           </div>
 
-          {/* Map */}
           {showMap && (
             <div className="lg:col-span-4">
               <div className="sticky top-24 space-y-3">

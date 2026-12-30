@@ -11,14 +11,12 @@ export const errorHandler = (err, _req, res, _next) => {
   let message = err.message || 'An unexpected error occurred';
   let details = err.details;
 
-  // Mongoose invalid ObjectId
   if (err.name === 'CastError') {
     statusCode = 400;
     code = 'INVALID_ID';
     message = `Invalid identifier format for field "${err.path}"`;
   }
 
-  // Mongoose duplicate key
   if (err.code === 11000) {
     statusCode = 409;
     code = 'DUPLICATE_KEY';
@@ -28,7 +26,6 @@ export const errorHandler = (err, _req, res, _next) => {
       : 'Duplicate record error';
   }
 
-  // Mongoose validation error
   if (err.name === 'ValidationError') {
     statusCode = 400;
     code = 'VALIDATION_ERROR';
@@ -39,7 +36,6 @@ export const errorHandler = (err, _req, res, _next) => {
     }));
   }
 
-  // JWT errors
   if (err.name === 'JsonWebTokenError') {
     statusCode = 401;
     code = 'INVALID_TOKEN';

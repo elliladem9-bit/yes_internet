@@ -1,7 +1,4 @@
-import { Booking } from '../models/Booking.js';
-import { Flight } from '../models/Flight.js';
 import { FlightReservation } from '../models/FlightReservation.js';
-import { Hotel } from '../models/Hotel.js';
 import { HotelReservation } from '../models/HotelReservation.js';
 import { Payment } from '../models/Payment.js';
 import {

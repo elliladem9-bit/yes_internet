@@ -80,12 +80,6 @@ export const formatDuration = (minutes) => {
   return `${h}h${String(m).padStart(2, '0')}`;
 };
 
-export const toISODate = (date) => {
-  const d = date instanceof Date ? new Date(date) : new Date(date);
-  if (Number.isNaN(d.getTime())) return '';
-  return d.toISOString().slice(0, 10);
-};
-
 export const addDaysISO = (dateInput, days) => {
   const d = dateInput ? new Date(dateInput) : new Date();
   d.setUTCHours(0, 0, 0, 0);
@@ -149,9 +143,4 @@ export const cabinClassLabel = (value, t) => {
     first: t ? t('flights.first', 'Première') : 'Première',
   };
   return map[value] || value;
-};
-
-export const statusLabel = (value, t) => {
-  if (!t) return value;
-  return t(`reservationStatuses.${value}`, t(`statuses.${value}`, value));
 };

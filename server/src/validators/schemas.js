@@ -403,6 +403,116 @@ export const createHotelSchema = z.object({
 
 export const updateHotelSchema = createHotelSchema.partial();
 
+const hotelImageTypeEnum = z.enum([
+  'exterior',
+  'room',
+  'pool',
+  'restaurant',
+  'spa',
+  'beach',
+  'lobby',
+  'view',
+  'other',
+]);
+
+const imageUrlOrUpload = z
+  .string()
+  .trim()
+  .max(2000)
+  .refine(
+    (value) => /^\/uploads\/hotels\/[a-zA-Z0-9._-]+$/.test(value) || /^https?:\/\//i.test(value),
+    'Must be an http(s) URL or an uploaded hotel image'
+  );
+
+export const createHotelImageSchema = z
+  .object({
+    imageUrl: imageUrlOrUpload.optional(),
+    url: imageUrlOrUpload.optional(),
+    dataUrl: z.string().trim().max(8_000_000).optional(),
+    imageSource: z
+      .enum(['google_places', 'unsplash', 'pexels', 'upload', 'manual_url', 'existing'])
+      .optional(),
+    imageType: hotelImageTypeEnum.optional(),
+    category: hotelImageTypeEnum.optional(),
+    isPrimary: z.boolean().optional().default(false),
+    isOfficial: z.boolean().optional(),
+    matchScore: z.coerce.number().min(0).max(100).optional().default(0),
+    providerRef: z.string().trim().max(500).optional(),
+    providerPlaceId: z.string().trim().max(200).optional(),
+    providerName: z.string().trim().max(300).optional(),
+    providerUrl: z.string().trim().max(1000).optional(),
+    attribution: z.string().trim().max(500).optional(),
+    license: z.string().trim().max(500).optional(),
+    width: z.coerce.number().min(0).optional().default(0),
+    height: z.coerce.number().min(0).optional().default(0),
+    thumbnailUrl: z.string().trim().max(2000).optional(),
+    caption: z.string().trim().max(200).optional().default(''),
+    alt: z.string().trim().max(200).optional().default(''),
+    displayOrder: z.coerce.number().optional(),
+    order: z.coerce.number().optional(),
+  })
+  .refine((data) => Boolean(data.dataUrl || data.imageUrl || data.url), {
+    message: 'imageUrl, url or dataUrl is required',
+    path: ['imageUrl'],
+  });
+
+export const updateHotelImageSchema = z.object({
+  imageType: hotelImageTypeEnum.optional(),
+  category: hotelImageTypeEnum.optional(),
+  caption: z.string().trim().max(200).optional(),
+  alt: z.string().trim().max(200).optional(),
+  isPrimary: z.boolean().optional(),
+  displayOrder: z.coerce.number().optional(),
+  order: z.coerce.number().optional(),
+});
+
+export const searchHotelImagesSchema = z.object({
+  limit: z.coerce.number().int().min(1).max(16).optional().default(8),
+});
+
+const hexColorValidator = z.string().trim().regex(/^#[0-9a-fA-F]{6}$/, 'Must be a hex color (#RRGGBB)');
+const promotionPageEnum = z.enum([
+  'all',
+  'home',
+  'hotels',
+  'flights',
+  'destinations',
+  'offers',
+  'recommendations',
+  'about',
+  'contact',
+]);
+
+const optionalDate = z.preprocess(
+  (value) => (value === '' || value === null || value === undefined ? null : value),
+  z.coerce.date().nullable()
+);
+
+const promotionLink = z
+  .string()
+  .trim()
+  .max(500)
+  .refine(
+    (value) => !value || value.startsWith('/') || /^https?:\/\//i.test(value),
+    'Link must be a relative path or an http(s) URL'
+  );
+
+export const createPromotionSchema = z.object({
+  message: z.string().trim().min(1).max(300),
+  backgroundColor: hexColorValidator.optional().default('#0B2545'),
+  textColor: hexColorValidator.optional().default('#E0F2FE'),
+  linkUrl: promotionLink.optional().default(''),
+  isActive: z.boolean().optional().default(true),
+  isFeatured: z.boolean().optional().default(false),
+  startDate: optionalDate.optional(),
+  endDate: optionalDate.optional(),
+  displayOrder: z.coerce.number().int().optional().default(0),
+  displayDuration: z.coerce.number().int().min(3).max(60).optional().default(7),
+  pages: z.array(promotionPageEnum).min(1).optional().default(['all']),
+});
+
+export const updatePromotionSchema = createPromotionSchema.partial();
+
 export const createHotelRoomSchema = z
   .object({
     name: localizedTextValidator,
@@ -566,10 +676,4 @@ export const updateReviewSchema = z.object({
 export const favoriteSchema = z.object({
   itemType: z.enum(['hotel', 'offer', 'destination', 'flight']),
   itemId: objectIdSchema,
-});
-
-export const updateReviewOwnerSchema = z.object({
-  rating: z.coerce.number().int().min(1).max(5).optional(),
-  title: z.string().trim().max(160).optional(),
-  comment: z.string().trim().min(3).max(2000).optional(),
 });

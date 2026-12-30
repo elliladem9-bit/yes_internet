@@ -264,7 +264,7 @@ export const ChatWidget = () => {
       setHistory((prev) => prev.filter((c) => c._id !== id));
       if (conversationId === id) resetChat();
     } catch {
-      // ignore
+      // Deletion errors are non-blocking for the widget.
     }
   };
 
@@ -333,7 +333,6 @@ export const ChatWidget = () => {
 
   return (
     <>
-      {/* Floating launcher */}
       {!open && (
         <button
           type="button"
@@ -346,10 +345,8 @@ export const ChatWidget = () => {
         </button>
       )}
 
-      {/* Drawer Panel */}
       {open && (
         <div className="fixed bottom-4 end-4 z-50 flex h-[620px] max-h-[85vh] w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
-          {/* Header */}
           <div className="flex items-center justify-between bg-brand-navy px-4 py-3.5 text-white">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-cyan/30 text-brand-amber">
@@ -391,7 +388,6 @@ export const ChatWidget = () => {
             </div>
           </div>
 
-          {/* History panel */}
           {showHistory ? (
             <div className="flex-1 overflow-y-auto bg-brand-surface p-4">
               <p className="mb-3 text-xs font-bold uppercase tracking-wide text-slate-500">
@@ -439,7 +435,6 @@ export const ChatWidget = () => {
             </div>
           ) : (
             <>
-              {/* Messages */}
               <div className="flex-1 space-y-4 overflow-y-auto bg-brand-surface p-4">
                 <div className="rounded-2xl rounded-ts-sm border border-slate-200 bg-white p-3.5 text-sm text-slate-700 shadow-sm">
                   {t('chatbot.greeting')}
@@ -502,7 +497,6 @@ export const ChatWidget = () => {
                 <div ref={endRef} />
               </div>
 
-              {/* Input */}
               <form
                 onSubmit={(e) => {
                   e.preventDefault();

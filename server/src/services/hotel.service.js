@@ -11,6 +11,7 @@ import { User } from '../models/User.js';
 import { ApiError } from '../utils/ApiError.js';
 import { escapeRegex } from '../utils/localize.js';
 import { generateTransactionRef } from './booking.service.js';
+import { serializeHotelImage } from './hotelImage.service.js';
 
 export const HOTEL_RESERVATION_TRANSITIONS = {
   pending: ['confirmed', 'rejected', 'cancelled'],
@@ -244,7 +245,9 @@ export const getHotelDetail = async (idOrSlug, options = {}) => {
 
   const [rooms, images, reviews, nearbyDestinations, similarHotels] = await Promise.all([
     HotelRoom.find(options.allowInactive ? { hotelId: hotel._id } : { hotelId: hotel._id, isActive: true }).sort({ pricePerNight: 1 }).lean(),
-    HotelImage.find({ hotelId: hotel._id }).sort({ order: 1 }).lean(),
+    HotelImage.find({ hotelId: hotel._id })
+      .sort({ isPrimary: -1, displayOrder: 1, order: 1, createdAt: 1 })
+      .lean(),
     Review.find({
       targetType: 'hotel',
       targetId: hotel._id,
@@ -282,7 +285,7 @@ export const getHotelDetail = async (idOrSlug, options = {}) => {
   return {
     hotel,
     rooms,
-    images,
+    images: images.map(serializeHotelImage),
     reviews,
     nearbyDestinations,
     similarHotels,

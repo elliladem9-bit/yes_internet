@@ -90,7 +90,6 @@ const explainWithLlm = async ({ results, criteria, usedRelaxedBudget, language }
 export const generateAndSaveRecommendation = async ({ criteria, userId = null, sessionId = null }) => {
   const language = normalizeLang(criteria.language);
 
-  // Pull real active offers from MongoDB
   const startOfToday = new Date();
   startOfToday.setUTCHours(0, 0, 0, 0);
 

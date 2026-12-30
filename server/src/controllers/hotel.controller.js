@@ -5,6 +5,7 @@ import { HotelImage } from '../models/HotelImage.js';
 import { HotelReservation } from '../models/HotelReservation.js';
 import { HotelRoom } from '../models/HotelRoom.js';
 import { Review } from '../models/Review.js';
+import { autoImportVerifiedHotelImages } from '../services/hotelImage.service.js';
 import { getHotelDetail, searchHotels } from '../services/hotel.service.js';
 import { ApiError } from '../utils/ApiError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
@@ -51,9 +52,15 @@ export const createHotel = asyncHandler(async (req, res) => {
     await HotelImage.insertMany(
       images.map((img, index) => ({
         hotelId: hotel._id,
+        imageUrl: img.url,
         url: img.url,
+        imageSource: 'manual_url',
+        imageType: img.category || 'other',
         category: img.category || 'other',
+        isPrimary: index === 0,
+        isOfficial: false,
         caption: img.caption || '',
+        displayOrder: index,
         order: index,
       }))
     );
@@ -61,6 +68,11 @@ export const createHotel = asyncHandler(async (req, res) => {
 
   const created = await getHotelDetail(hotel._id);
   res.status(201).json({ success: true, data: created });
+
+  // Non-blocking: only verified Google Places photos are imported automatically.
+  autoImportVerifiedHotelImages(hotel._id).catch((err) => {
+    console.error('[HotelPhotos] Automatic photo search failed:', err.message);
+  });
 });
 
 export const updateHotel = asyncHandler(async (req, res) => {
@@ -79,17 +91,52 @@ export const updateHotel = asyncHandler(async (req, res) => {
   await hotel.save();
 
   if (Array.isArray(images)) {
-    await HotelImage.deleteMany({ hotelId: hotel._id });
-    if (images.length) {
-      await HotelImage.insertMany(
-        images.map((img, index) => ({
+    const existing = await HotelImage.find({ hotelId: hotel._id });
+    const byUrl = new Map(existing.map((image) => [image.imageUrl || image.url, image]));
+    const keptIds = new Set();
+    for (let index = 0; index < images.length; index += 1) {
+      const img = images[index];
+      const current = byUrl.get(img.url);
+      if (current) {
+        current.imageType = img.category || current.imageType || 'other';
+        current.category = current.imageType;
+        current.caption = img.caption || current.caption || '';
+        current.displayOrder = index;
+        current.order = index;
+        await current.save();
+        keptIds.add(String(current._id));
+      } else {
+        const created = await HotelImage.create({
           hotelId: hotel._id,
+          imageUrl: img.url,
           url: img.url,
+          imageSource: 'manual_url',
+          imageType: img.category || 'other',
           category: img.category || 'other',
+          isPrimary: false,
+          isOfficial: false,
           caption: img.caption || '',
+          displayOrder: index,
           order: index,
-        }))
-      );
+        });
+        keptIds.add(String(created._id));
+      }
+    }
+    const removedIds = existing
+      .filter((image) => !keptIds.has(String(image._id)))
+      .map((image) => image._id);
+    if (removedIds.length) await HotelImage.deleteMany({ _id: { $in: removedIds } });
+
+    const remaining = await HotelImage.find({ hotelId: hotel._id }).sort({
+      isPrimary: -1,
+      displayOrder: 1,
+      order: 1,
+    });
+    if (remaining.length && !remaining.some((image) => image.isPrimary)) {
+      remaining[0].isPrimary = true;
+      await remaining[0].save();
+      hotel.coverImage = remaining[0].imageUrl || remaining[0].url;
+      await hotel.save();
     }
   }
 

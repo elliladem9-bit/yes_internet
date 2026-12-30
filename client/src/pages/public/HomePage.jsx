@@ -3,7 +3,6 @@ import {
   Award,
   Bot,
   Building2,
-  Calendar,
   CheckCircle2,
   Compass,
   Globe2,
@@ -192,7 +191,6 @@ export const HomePage = () => {
 
   return (
     <div className="overflow-hidden">
-      {/* HERO */}
       <section className="relative min-h-[620px] overflow-hidden bg-brand-navy">
         <SmartImage
           src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=85"
@@ -234,7 +232,6 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* ADVANCED SEARCH */}
       <section className="section-shell relative z-20 -mt-20">
         <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-soft">
           <div className="no-scrollbar flex gap-1 overflow-x-auto border-b border-slate-100 bg-slate-50/80 px-3 pt-3">
@@ -475,7 +472,6 @@ export const HomePage = () => {
           </form>
         </div>
 
-        {/* Trust strip */}
         <div className="mt-5 grid gap-3 sm:grid-cols-3">
           {[
             { icon: ShieldCheck, title: t('home.trust1Title'), desc: t('home.trust1Desc') },
@@ -502,7 +498,6 @@ export const HomePage = () => {
           <ErrorAlert message={error} onRetry={loadData} />
         ) : (
           <>
-            {/* POPULAR DESTINATIONS */}
             <section>
               <div className="mb-8 flex items-end justify-between gap-4">
                 <div>
@@ -530,7 +525,6 @@ export const HomePage = () => {
               </div>
             </section>
 
-            {/* RECOMMENDED HOTELS */}
             <section>
               <div className="mb-8 flex items-end justify-between gap-4">
                 <div>
@@ -556,7 +550,6 @@ export const HomePage = () => {
               </div>
             </section>
 
-            {/* SPECIAL OFFERS */}
             <section className="rounded-3xl bg-gradient-to-br from-sky-50 via-white to-amber-50/40 p-5 sm:p-8">
               <div className="mb-8 flex items-end justify-between gap-4">
                 <div>
@@ -580,7 +573,6 @@ export const HomePage = () => {
               </div>
             </section>
 
-            {/* POPULAR FLIGHTS */}
             <section>
               <div className="mb-8 flex items-end justify-between gap-4">
                 <div>
@@ -654,7 +646,6 @@ export const HomePage = () => {
               </div>
             </section>
 
-            {/* EXPERIENCES */}
             <section>
               <div className="mb-8 flex items-end justify-between gap-4">
                 <div>
@@ -699,7 +690,6 @@ export const HomePage = () => {
               </div>
             </section>
 
-            {/* REVIEWS */}
             <section className="rounded-3xl bg-brand-navy p-6 text-white sm:p-10">
               <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
                 <div>
@@ -747,7 +737,6 @@ export const HomePage = () => {
               )}
             </section>
 
-            {/* AI SPOTLIGHT */}
             <section className="overflow-hidden rounded-3xl bg-gradient-to-br from-brand-navy via-brand-navyLight to-brand-cyan p-8 text-white shadow-soft sm:p-12">
               <div className="grid items-center gap-8 lg:grid-cols-5">
                 <div className="lg:col-span-3">
@@ -806,7 +795,6 @@ export const HomePage = () => {
               </div>
             </section>
 
-            {/* Reassurance band */}
             {featuredDest && (
               <section className="grid items-center gap-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-card sm:grid-cols-2 sm:p-8">
                 <div>

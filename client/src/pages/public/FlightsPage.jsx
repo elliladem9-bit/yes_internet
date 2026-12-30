@@ -36,7 +36,7 @@ const makeKey = (prefix) => {
   try {
     if (typeof crypto !== 'undefined' && crypto.randomUUID) return `${prefix}-${crypto.randomUUID()}`;
   } catch {
-    /* ignore */
+    // Fall back when crypto.randomUUID is unavailable.
   }
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 };

@@ -21,6 +21,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { ChatWidget } from '../components/ai/ChatWidget.jsx';
 import { BrandLogo } from '../components/common/BrandLogo.jsx';
+import { PromoBar } from '../components/promotions/PromoBar.jsx';
 import { LanguageSwitcher } from '../components/common/UI.jsx';
 import { useAuth } from '../contexts/AuthContext.jsx';
 
@@ -56,12 +57,8 @@ export const PublicLayout = () => {
 
   return (
     <div className="flex min-h-screen flex-col bg-brand-surface">
-      {/* Demo disclaimer banner */}
-      <div className="bg-brand-navy px-4 py-1.5 text-center text-[11px] font-medium text-sky-100">
-        {t('brand.demoBanner')}
-      </div>
+      <PromoBar />
 
-      {/* Navbar */}
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <Link to="/" className="shrink-0">
@@ -116,7 +113,6 @@ export const PublicLayout = () => {
             )}
           </div>
 
-          {/* Mobile controls */}
           <div className="flex items-center gap-2 xl:hidden">
             <LanguageSwitcher compact />
             <button
@@ -130,7 +126,6 @@ export const PublicLayout = () => {
           </div>
         </div>
 
-        {/* Mobile menu */}
         {menuOpen && (
           <div className="max-h-[calc(100vh-6rem)] overflow-y-auto border-t border-slate-100 bg-white px-4 pb-5 pt-3 xl:hidden">
             <nav className="grid gap-1 sm:grid-cols-2">
@@ -183,7 +178,6 @@ export const PublicLayout = () => {
         <Outlet />
       </main>
 
-      {/* Footer */}
       <footer className="mt-16 bg-brand-navy text-slate-300">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12">

@@ -55,7 +55,6 @@ export const createBooking = async ({ actor, payload }) => {
     targetUser = client;
   }
 
-  // First check offer existence and dates
   const existingOffer = await Offer.findById(payload.offerId);
   if (!existingOffer) {
     throw ApiError.notFound('Travel offer not found');

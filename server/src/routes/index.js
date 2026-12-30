@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { getDbStatus } from '../config/db.js';
-import { env, isLlmConfigured } from '../config/env.js';
+import { env, isImageSearchConfigured, isLlmConfigured } from '../config/env.js';
+import adminPromotionsRoutes from './adminPromotions.routes.js';
 import adminRoutes from './admin.routes.js';
 import authRoutes from './auth.routes.js';
 import bookingRoutes from './booking.routes.js';
@@ -14,6 +15,7 @@ import hotelReservationsRoutes from './hotelReservations.routes.js';
 import hotelsRoutes from './hotels.routes.js';
 import offerRoutes from './offer.routes.js';
 import paymentRoutes from './payment.routes.js';
+import promotionsRoutes from './promotions.routes.js';
 import recommendationRoutes from './recommendation.routes.js';
 import reviewsRoutes from './reviews.routes.js';
 import userRoutes from './user.routes.js';
@@ -31,6 +33,7 @@ router.get('/health', (_req, res) => {
     currency: env.DEFAULT_CURRENCY,
     llmConfigured: isLlmConfigured(),
     llmProvider: isLlmConfigured() ? env.LLM_PROVIDER : 'mongodb_fallback',
+    imageSearchConfigured: isImageSearchConfigured(),
   });
 });
 
@@ -48,6 +51,8 @@ router.use('/bookings', bookingRoutes);
 router.use('/payments', paymentRoutes);
 router.use('/chatbot', chatbotRoutes);
 router.use('/recommendations', recommendationRoutes);
+router.use('/promotions', promotionsRoutes);
+router.use('/admin/promotions', adminPromotionsRoutes);
 router.use('/admin', adminRoutes);
 router.use('/contact', contactRoutes);
 

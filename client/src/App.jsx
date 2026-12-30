@@ -7,8 +7,10 @@ import {
   CreditCard,
   Globe2,
   Heart,
+  ImagePlus,
   Inbox,
   LayoutDashboard,
+  Megaphone,
   MessageSquare,
   Plane,
   Sparkles,
@@ -44,12 +46,14 @@ import {
   MyRecommendationsPage,
   MyReservationsPage,
 } from './pages/client/ClientPages.jsx';
+import { ManageHotelPhotosPage } from './pages/management/HotelPhotosPage.jsx';
 import {
   ManageFlightsPage,
   ManageHotelsPage,
   ManageReservationsPage,
   ManageReviewsPage,
 } from './pages/management/ManagementPages.jsx';
+import { ManagePromotionsPage } from './pages/management/PromotionsPage.jsx';
 import { AboutPage } from './pages/public/AboutPage.jsx';
 import { ContactPage } from './pages/public/ContactPage.jsx';
 import { DestinationDetailPage } from './pages/public/DestinationDetailPage.jsx';
@@ -94,9 +98,11 @@ export default function App() {
     { to: '/admin/reservations', label: t('nav.reservations', 'Réservations'), icon: CalendarCheck },
     { to: '/admin/bookings', label: t('client.myBookings', 'Séjours'), icon: Calendar },
     { to: '/admin/hotels', label: t('nav.hotels', 'Hôtels'), icon: Building2 },
+    { to: '/admin/hotel-photos', label: t('nav.hotelPhotos', 'Photos hôtels'), icon: ImagePlus },
     { to: '/admin/flights', label: t('nav.flights', 'Vols'), icon: Plane },
     { to: '/admin/destinations', label: t('nav.destinations'), icon: Globe2 },
     { to: '/admin/offers', label: t('nav.offers'), icon: Tag },
+    { to: '/admin/promotions', label: t('nav.promotions', 'Barre promo'), icon: Megaphone },
     { to: '/admin/reviews', label: t('nav.reviews', 'Avis'), icon: Star },
     { to: '/admin/users', label: t('nav.users', 'Utilisateurs'), icon: Users },
     { to: '/admin/payments', label: t('nav.payments', 'Paiements'), icon: CreditCard },
@@ -106,7 +112,6 @@ export default function App() {
 
   return (
     <Routes>
-      {/* Public Storefront */}
       <Route element={<PublicLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/hotels" element={<HotelsPage />} />
@@ -123,7 +128,6 @@ export default function App() {
         <Route path="/register" element={<RegisterPage />} />
       </Route>
 
-      {/* Client Dashboard */}
       <Route
         path="/client"
         element={
@@ -142,7 +146,6 @@ export default function App() {
         <Route path="profile" element={<ClientProfilePage />} />
       </Route>
 
-      {/* Agent Dashboard */}
       <Route
         path="/agent"
         element={
@@ -163,7 +166,6 @@ export default function App() {
         <Route path="requests" element={<ManageRequestsPage />} />
       </Route>
 
-      {/* Admin Dashboard */}
       <Route
         path="/admin"
         element={
@@ -176,6 +178,8 @@ export default function App() {
         <Route path="reservations" element={<ManageReservationsPage />} />
         <Route path="bookings" element={<ManageBookingsPage />} />
         <Route path="hotels" element={<ManageHotelsPage />} />
+        <Route path="hotel-photos" element={<ManageHotelPhotosPage />} />
+        <Route path="promotions" element={<ManagePromotionsPage />} />
         <Route path="flights" element={<ManageFlightsPage />} />
         <Route path="reviews" element={<ManageReviewsPage />} />
         <Route path="users" element={<ManageUsersPage />} />

@@ -1,4 +1,3 @@
-import { Airline } from '../models/Airline.js';
 import { Destination } from '../models/Destination.js';
 import { Flight } from '../models/Flight.js';
 import { Hotel } from '../models/Hotel.js';

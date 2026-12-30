@@ -301,7 +301,6 @@ const buildDestinationFallback = ({ context, language }) => {
   if (destinations.length === 0) return null;
 
   const names = destinations.slice(0, 3).map((d) => getLocalizedText(d.name, lang));
-  const isCountryScope = destinations.length > 1 || (context.matchedDestinations?.[0] && context.matchedDestinations.length === 1 && !String(context.matchedDestinations[0].slug).includes(''));
 
   const lines = [];
   if (destinations.length > 1) {

@@ -7,7 +7,6 @@ import {
   MapPin,
   Star,
   Tag,
-  Utensils,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -114,7 +113,6 @@ export const DestinationDetailPage = () => {
 
   return (
     <div className="bg-brand-surface pb-16">
-      {/* Hero */}
       <section className="relative h-[360px] overflow-hidden bg-brand-navy sm:h-[420px]">
         <SmartImage src={d.coverImage} alt={name} className="h-full w-full object-cover opacity-75" loading="eager" />
         <div className="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/50 to-brand-navy/20" />
@@ -210,7 +208,6 @@ export const DestinationDetailPage = () => {
               </div>
             )}
 
-            {/* Hotels */}
             <div>
               <div className="mb-4 flex items-end justify-between gap-3">
                 <div>
@@ -238,7 +235,6 @@ export const DestinationDetailPage = () => {
               )}
             </div>
 
-            {/* Offers */}
             {offers.length > 0 && (
               <div>
                 <div className="mb-4 flex items-end justify-between gap-3">
@@ -258,7 +254,6 @@ export const DestinationDetailPage = () => {
             )}
           </div>
 
-          {/* Aside */}
           <aside className="space-y-5 lg:col-span-4">
             <div className="card-surface overflow-hidden p-2">
               <MapView

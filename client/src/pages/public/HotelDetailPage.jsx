@@ -20,12 +20,11 @@ import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { HotelCard } from '../../components/catalog/HotelCard.jsx';
 import { SmartImage } from '../../components/common/SmartImage.jsx';
-import { EmptyState, ErrorAlert, Modal, Spinner, StatusBadge } from '../../components/common/UI.jsx';
+import { ErrorAlert, Modal, Spinner, StatusBadge } from '../../components/common/UI.jsx';
 import { MapView } from '../../components/map/MapView.jsx';
 import { useAuth } from '../../contexts/AuthContext.jsx';
 import { useLanguage } from '../../contexts/LanguageContext.jsx';
 import {
-  catalogService,
   favoriteService,
   hotelReservationService,
   hotelService,
@@ -46,7 +45,7 @@ const makeIdemKey = () => {
   try {
     if (typeof crypto !== 'undefined' && crypto.randomUUID) return `htl-${crypto.randomUUID()}`;
   } catch {
-    /* ignore */
+    // Fall back when crypto.randomUUID is unavailable.
   }
   return `htl-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 };
@@ -146,8 +145,26 @@ export const HotelDetailPage = () => {
 
   const gallery = useMemo(() => {
     if (!hotel) return [];
-    const urls = [hotel.coverImage, ...(detail?.images || []).map((i) => i.url)].filter(Boolean);
-    return Array.from(new Set(urls));
+    const items = [];
+    const seen = new Set();
+    const images = detail?.images || [];
+    const add = (url, meta = {}) => {
+      if (!url || seen.has(url)) return;
+      seen.add(url);
+      const matching = images.find((image) => (image.imageUrl || image.url) === url) || {};
+      items.push({
+        url,
+        imageSource: meta.imageSource || matching.imageSource || 'existing',
+        isOfficial: Boolean(meta.isOfficial ?? matching.isOfficial),
+        attribution: meta.attribution || matching.attribution || '',
+        imageType: meta.imageType || matching.imageType || matching.category || 'other',
+      });
+    };
+    const primary = images.find((image) => image.isPrimary);
+    if (primary) add(primary.imageUrl || primary.url, primary);
+    add(hotel.coverImage);
+    images.forEach((image) => add(image.imageUrl || image.url, image));
+    return items;
   }, [hotel, detail?.images]);
 
   const nights = countNights(booking.checkIn, booking.checkOut);
@@ -257,7 +274,7 @@ export const HotelDetailPage = () => {
         title: getLocalized(hotel.name, language),
         subtitle: `${hotel.starRating}★ · ${hotel.address}`,
         address: hotel.address,
-        image: hotel.coverImage || gallery[0],
+        image: hotel.coverImage || gallery[0]?.url,
         price: `${formatCurrency(hotel.lowestAvailablePrice ?? hotel.pricePerNight, hotel.currency || 'TND', language)} / ${t('hotels.night', 'nuit')}`,
         coords: `${hotel.latitude.toFixed(5)}, ${hotel.longitude.toFixed(5)}`,
         zoom: 15,
@@ -306,7 +323,6 @@ export const HotelDetailPage = () => {
   const name = getLocalized(hotel.name, language);
   const description = getLocalized(hotel.description, language);
   const cancellation = getLocalized(hotel.cancellationPolicy, language);
-  const displayImage = gallery[activeImage] || hotel.coverImage;
   const coords = `${Number(hotel.latitude).toFixed(5)}, ${Number(hotel.longitude).toFixed(5)}`;
 
   return (
@@ -324,7 +340,6 @@ export const HotelDetailPage = () => {
           <span className="text-brand-navy">{name}</span>
         </nav>
 
-        {/* Header */}
         <div className="card-surface mb-6 overflow-hidden">
           <div className="flex flex-col gap-1.5 p-1.5 sm:flex-row">
             <button
@@ -335,7 +350,7 @@ export const HotelDetailPage = () => {
               }}
               className="relative h-64 overflow-hidden rounded-xl sm:h-[420px] sm:w-1/2 sm:shrink-0"
             >
-              <SmartImage src={gallery[0]} alt={name} className="h-full w-full object-cover transition duration-500 hover:scale-105" loading="eager" />
+              <SmartImage src={gallery[0]?.url} alt={name} className="h-full w-full object-cover transition duration-500 hover:scale-105" loading="eager" />
               <span className="absolute bottom-3 start-3 rounded-full bg-brand-navy/80 px-3 py-1 text-[11px] font-bold text-white backdrop-blur">
                 {gallery.length} {t('hotels.photos', 'photos')}
               </span>
@@ -348,9 +363,9 @@ export const HotelDetailPage = () => {
                   gallery.slice(1, 5).length === 1 ? 'grid-rows-1' : 'grid-rows-2'
                 }`}
               >
-                {gallery.slice(1, 5).map((url, idx) => (
+                {gallery.slice(1, 5).map((item, idx) => (
                   <button
-                    key={`${url}-${idx}`}
+                    key={`${item.url}-${idx}`}
                     type="button"
                     onClick={() => {
                       setActiveImage(idx + 1);
@@ -360,7 +375,7 @@ export const HotelDetailPage = () => {
                       gallery.slice(1, 5).length === 3 && idx === 0 ? 'row-span-2' : ''
                     }`}
                   >
-                    <SmartImage src={url} alt={`${name} ${idx + 2}`} className="h-full w-full object-cover transition duration-500 hover:scale-105" />
+                    <SmartImage src={item.url} alt={`${name} ${idx + 2}`} className="h-full w-full object-cover transition duration-500 hover:scale-105" />
                   </button>
                 ))}
               </div>
@@ -369,7 +384,6 @@ export const HotelDetailPage = () => {
         </div>
 
         <div className="grid gap-8 lg:grid-cols-12">
-          {/* Left content */}
           <div className="space-y-6 lg:col-span-8">
             <div className="card-surface p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
@@ -445,7 +459,6 @@ export const HotelDetailPage = () => {
               </div>
             </div>
 
-            {/* Description */}
             <div className="card-surface p-6">
               <h2 className="font-display text-lg font-extrabold text-brand-navy">
                 {t('hotels.aboutTitle', 'À propos de cet hôtel')}
@@ -468,7 +481,6 @@ export const HotelDetailPage = () => {
               )}
             </div>
 
-            {/* Amenities */}
             <div className="card-surface p-6">
               <h2 className="font-display text-lg font-extrabold text-brand-navy">
                 {t('hotels.amenitiesTitle', 'Équipements & services')}
@@ -485,7 +497,6 @@ export const HotelDetailPage = () => {
               </div>
             </div>
 
-            {/* Rooms */}
             <div className="card-surface p-6">
               <div className="flex flex-wrap items-end justify-between gap-2">
                 <div>
@@ -571,7 +582,6 @@ export const HotelDetailPage = () => {
               </div>
             </div>
 
-            {/* Map */}
             <div className="card-surface p-6">
               <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
                 <div>
@@ -642,7 +652,6 @@ export const HotelDetailPage = () => {
               </div>
             </div>
 
-            {/* Reviews */}
             <div className="card-surface p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-display text-lg font-extrabold text-brand-navy">
@@ -723,7 +732,6 @@ export const HotelDetailPage = () => {
               </form>
             </div>
 
-            {/* Similar */}
             {(detail?.similarHotels || []).length > 0 && (
               <div>
                 <h2 className="mb-3 font-display text-lg font-extrabold text-brand-navy">
@@ -738,7 +746,6 @@ export const HotelDetailPage = () => {
             )}
           </div>
 
-          {/* Booking widget */}
           <div className="lg:col-span-4">
             <div className="sticky top-24">
               <form onSubmit={handleReserve} className="card-surface p-5">
@@ -923,7 +930,6 @@ export const HotelDetailPage = () => {
         </div>
       </div>
 
-      {/* Gallery modal */}
       {galleryOpen && (
         <div className="fixed inset-0 z-50 flex flex-col bg-brand-navy/95 backdrop-blur-sm" onClick={() => setGalleryOpen(false)}>
           <div className="flex items-center justify-between p-4 text-white" onClick={(e) => e.stopPropagation()}>
@@ -940,7 +946,7 @@ export const HotelDetailPage = () => {
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
-            <SmartImage src={gallery[activeImage]} alt={name} className="max-h-[75vh] max-w-[80vw] rounded-2xl object-contain shadow-2xl" />
+            <SmartImage src={gallery[activeImage]?.url} alt={name} className="max-h-[75vh] max-w-[80vw] rounded-2xl object-contain shadow-2xl" />
             <button
               type="button"
               onClick={() => setActiveImage((i) => (i + 1) % gallery.length)}
@@ -949,22 +955,29 @@ export const HotelDetailPage = () => {
               <ChevronRight className="h-5 w-5" />
             </button>
           </div>
+          <div className="px-4 pb-2 text-center text-[11px] text-sky-100/75">
+            {gallery[activeImage]?.isOfficial
+              ? t('hotels.officialPhoto', 'Photo associée à la fiche de l’établissement')
+              : gallery[activeImage]?.imageSource && gallery[activeImage].imageSource !== 'existing'
+                ? gallery[activeImage]?.attribution ||
+                  t('hotels.externalPhoto', 'Photo externe — vérifier la source avant utilisation')
+                : t('hotels.illustrationPhoto', 'Photo d’illustration — non certifiée comme photo officielle')}
+          </div>
           <div className="no-scrollbar flex gap-2 overflow-x-auto px-4 pb-4" onClick={(e) => e.stopPropagation()}>
-            {gallery.map((url, idx) => (
+            {gallery.map((item, idx) => (
               <button
                 key={idx}
                 type="button"
                 onClick={() => setActiveImage(idx)}
                 className={`h-16 w-24 shrink-0 overflow-hidden rounded-lg border-2 ${idx === activeImage ? 'border-brand-amber' : 'border-transparent opacity-60'}`}
               >
-                <SmartImage src={url} alt="" className="h-full w-full object-cover" />
+                <SmartImage src={item.url} alt="" className="h-full w-full object-cover" />
               </button>
             ))}
           </div>
         </div>
       )}
 
-      {/* Confirmation modal */}
       <Modal open={Boolean(confirmation)} onClose={() => setConfirmation(null)} title={t('hotels.bookingSuccess', 'Réservation enregistrée !')} maxWidth="max-w-lg">
         {confirmation && (
           <div className="space-y-4 text-sm">

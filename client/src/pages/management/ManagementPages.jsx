@@ -18,7 +18,6 @@ import { EmptyState, ErrorAlert, Modal, Spinner, StatusBadge } from '../../compo
 import { useAuth } from '../../contexts/AuthContext.jsx';
 import { useLanguage } from '../../contexts/LanguageContext.jsx';
 import {
-  bookingService,
   catalogService,
   flightReservationService,
   flightService,
@@ -124,7 +123,6 @@ const emptyFlightForm = (airlineId = '') => {
 const TAGS_LIST = ['beach', 'culture', 'adventure', 'family', 'luxury', 'honeymoon', 'city_break', 'desert', 'nature', 'gastronomy'];
 const ROOM_TYPES = ['standard', 'superior', 'deluxe', 'suite', 'family', 'villa', 'bungalow'];
 
-/* ============================ HOTELS ============================ */
 
 export const ManageHotelsPage = () => {
   const { t } = useTranslation();
@@ -463,7 +461,6 @@ export const ManageHotelsPage = () => {
         </div>
       )}
 
-      {/* Hotel modal */}
       <Modal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
@@ -615,7 +612,6 @@ export const ManageHotelsPage = () => {
           </div>
         </form>
 
-        {/* Rooms section */}
         {editing && (
           <div className="mt-6 border-t border-slate-100 pt-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -660,7 +656,6 @@ export const ManageHotelsPage = () => {
         )}
       </Modal>
 
-      {/* Room modal */}
       <Modal
         open={roomModalOpen}
         onClose={() => setRoomModalOpen(false)}
@@ -714,7 +709,6 @@ export const ManageHotelsPage = () => {
   );
 };
 
-/* ============================ FLIGHTS ============================ */
 
 export const ManageFlightsPage = () => {
   const { t } = useTranslation();
@@ -1118,7 +1112,6 @@ export const ManageFlightsPage = () => {
   );
 };
 
-/* ============================ RESERVATIONS ============================ */
 
 export const ManageReservationsPage = () => {
   const { t } = useTranslation();
@@ -1356,7 +1349,6 @@ export const ManageReservationsPage = () => {
   );
 };
 
-/* ============================ REVIEWS ============================ */
 
 export const ManageReviewsPage = () => {
   const { t } = useTranslation();

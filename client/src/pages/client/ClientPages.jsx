@@ -10,7 +10,6 @@ import {
   Plane,
   Printer,
   Sparkles,
-  Star,
   Trash2,
   User as UserIcon,
 } from 'lucide-react';

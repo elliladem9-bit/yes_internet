@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { resolveMediaUrl } from '../../services/api.js';
 
 const FALLBACK_SVG =
   'data:image/svg+xml;utf8,' +
@@ -9,18 +10,20 @@ const FALLBACK_SVG =
 export const SmartImage = ({ src, alt = '', className = '', fallbackSrc, loading = 'lazy', ...rest }) => {
   const [failed, setFailed] = useState(false);
   const [usedFallback, setUsedFallback] = useState(false);
-  const initial = src || (fallbackSrc || FALLBACK_SVG);
+  const resolvedSrc = resolveMediaUrl(src);
+  const resolvedFallback = resolveMediaUrl(fallbackSrc);
+  const initial = resolvedSrc || (resolvedFallback || FALLBACK_SVG);
   const finalSrc = failed
     ? 'data:image/svg+xml;utf8,' +
       encodeURIComponent(
         `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="#E2E8F0"/><text x="50%" y="50%" text-anchor="middle" fill="#64748B" font-family="Arial" font-size="28">YES INTERNET</text></svg>`
       )
-    : usedFallback || !src
-    ? fallbackSrc || FALLBACK_SVG
-    : src;
+    : usedFallback || !resolvedSrc
+    ? resolvedFallback || FALLBACK_SVG
+    : resolvedSrc;
 
   const handleError = () => {
-    if (!usedFallback && src) {
+    if (!usedFallback && resolvedSrc) {
       setUsedFallback(true);
     } else {
       setFailed(true);
@@ -38,5 +41,3 @@ export const SmartImage = ({ src, alt = '', className = '', fallbackSrc, loading
     />
   );
 };
-
-export const FALLBACK_IMAGE = FALLBACK_SVG;

@@ -1,6 +1,10 @@
 import axios from 'axios';
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5050/api';
+export const API_ORIGIN = API_BASE.replace(/\/api\/?$/, '');
+
+export const resolveMediaUrl = (url) =>
+  typeof url === 'string' && url.startsWith('/uploads/') ? `${API_ORIGIN}${url}` : url;
 
 export const api = axios.create({
   baseURL: API_BASE,
@@ -67,6 +71,23 @@ export const hotelService = {
   addRoom: (hotelId, payload) => api.post(`/hotels/${hotelId}/rooms`, payload).then((r) => r.data.data),
   updateRoom: (roomId, payload) => api.patch(`/hotels/rooms/${roomId}`, payload).then((r) => r.data.data),
   deleteRoom: (roomId) => api.delete(`/hotels/rooms/${roomId}`).then((r) => r.data),
+  images: (hotelId) => api.get(`/hotels/${hotelId}/images`).then((r) => r.data),
+  searchImages: (hotelId, payload = {}) =>
+    api.post(`/hotels/${hotelId}/search-images`, payload).then((r) => r.data),
+  addImage: (hotelId, payload) => api.post(`/hotels/${hotelId}/images`, payload).then((r) => r.data.data),
+  updateImage: (hotelId, imageId, payload) =>
+    api.put(`/hotels/${hotelId}/images/${imageId}`, payload).then((r) => r.data.data),
+  removeImage: (hotelId, imageId) =>
+    api.delete(`/hotels/${hotelId}/images/${imageId}`).then((r) => r.data),
+};
+
+export const promotionService = {
+  active: (params) => api.get('/promotions/active', { params }).then((r) => r.data),
+  listAll: () => api.get('/admin/promotions').then((r) => r.data),
+  create: (payload) => api.post('/admin/promotions', payload).then((r) => r.data.data),
+  update: (id, payload) => api.put(`/admin/promotions/${id}`, payload).then((r) => r.data.data),
+  remove: (id) => api.delete(`/admin/promotions/${id}`).then((r) => r.data),
+  toggle: (id) => api.patch(`/admin/promotions/${id}/toggle`).then((r) => r.data.data),
 };
 
 export const hotelReservationService = {

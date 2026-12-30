@@ -22,7 +22,6 @@ export const DashboardLayout = ({ title, navItems }) => {
 
   return (
     <div className="flex min-h-screen bg-brand-surface">
-      {/* Mobile overlay */}
       {sidebarOpen && (
         <div
           className="fixed inset-0 z-30 bg-brand-navy/40 lg:hidden"
@@ -30,7 +29,6 @@ export const DashboardLayout = ({ title, navItems }) => {
         />
       )}
 
-      {/* Sidebar */}
       <aside
         className={`fixed inset-y-0 start-0 z-40 flex w-64 flex-col bg-brand-navy text-slate-200 transition-transform duration-200 lg:static lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : isRTL ? 'translate-x-full' : '-translate-x-full'
@@ -102,7 +100,6 @@ export const DashboardLayout = ({ title, navItems }) => {
         </div>
       </aside>
 
-      {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 sm:px-6">
           <div className="flex items-center gap-3">

@@ -204,7 +204,6 @@ export const retrieveGroundedContext = async ({ message, language = 'fr' }) => {
     : destinationScope;
   const matchedDestIds = new Set(destinationScope.map((d) => String(d._id)));
 
-  // ---- Offers scoring (preserved for existing grounded recommendation behavior) ----
   const scoredOffers = activeOffers.map((offer) => {
     let relevance = 0;
 
@@ -258,7 +257,6 @@ export const retrieveGroundedContext = async ({ message, language = 'fr' }) => {
     matchedDestinations.length > 0 || budget !== null || durationDays !== null || tags.length > 0;
   const noExactMatch = hasSpecificCriteria && strictMatches.length === 0;
 
-  // ---- Hotels scoring ----
   const currencyForBudget = budgetCurrency || 'TND';
   const nightlyBudget = budget !== null && intent.hotel ? budget / (nights || 1) : null;
   const scoredHotels = activeHotels.map((hotel) => {
@@ -339,7 +337,6 @@ export const retrieveGroundedContext = async ({ message, language = 'fr' }) => {
       minRoomPrice: s.roomInfo?.minRoomPrice || s.hotel.pricePerNight,
     }));
 
-  // ---- Flights selection ----
   const destCityTerms = new Set();
   for (const d of flightDestinationScope) {
     for (const n of [d.name?.fr, d.name?.en, d.name?.ar, d.slug]) {
@@ -373,7 +370,6 @@ export const retrieveGroundedContext = async ({ message, language = 'fr' }) => {
     ? [...matchedFlights].sort((a, b) => a.price - b.price).slice(0, 4)
     : [];
 
-  // ---- Destinations recommendation ----
   const destinationRecScope = intent.flight ? flightDestinationScope : destinationScope;
   const selectedDestinations = destinationRecScope.length > 0
     ? destinationRecScope.slice(0, 6)

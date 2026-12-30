@@ -80,7 +80,6 @@ export const AdminOverview = () => {
 
   return (
     <div className="space-y-6">
-      {/* Main KPIs */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           title={t('admin.totalRevenue', 'Revenus encaissés')}
@@ -111,7 +110,6 @@ export const AdminOverview = () => {
         />
       </div>
 
-      {/* Secondary KPIs */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
           title={t('nav.offers', 'Offres / séjours')}
@@ -141,7 +139,6 @@ export const AdminOverview = () => {
         />
       </div>
 
-      {/* Charts */}
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="card-surface p-6">
           <div className="mb-4 flex items-center justify-between">
@@ -264,7 +261,6 @@ export const AdminOverview = () => {
         </div>
       </div>
 
-      {/* Recent reservations */}
       <div className="card-surface overflow-hidden">
         <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
           <h3 className="font-display text-base font-bold text-brand-navy">

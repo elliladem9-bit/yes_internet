@@ -98,7 +98,6 @@ export const OfferDetailPage = () => {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      {/* Hero Banner */}
       <div className="relative h-72 overflow-hidden rounded-3xl bg-brand-navy shadow-soft sm:h-96">
         {image && (
           <img src={image} alt={title} className="h-full w-full object-cover" />
@@ -136,7 +135,6 @@ export const OfferDetailPage = () => {
       </div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-3">
-        {/* Details */}
         <div className="space-y-8 lg:col-span-2">
           <div className="card-surface p-6">
             <h2 className="font-display text-xl font-bold text-brand-navy">{getLocalized(offer.summary, language)}</h2>
@@ -169,7 +167,6 @@ export const OfferDetailPage = () => {
             </button>
           </div>
 
-          {/* Inclusions / Exclusions */}
           {(offer.inclusions?.length > 0 || offer.exclusions?.length > 0) && (
             <div className="grid gap-5 sm:grid-cols-2">
               {offer.inclusions?.length > 0 && (
@@ -205,7 +202,6 @@ export const OfferDetailPage = () => {
             </div>
           )}
 
-          {/* Itinerary */}
           {offer.itinerary?.length > 0 && (
             <div className="card-surface p-6">
               <h3 className="font-display text-lg font-bold text-brand-navy">
@@ -232,7 +228,6 @@ export const OfferDetailPage = () => {
           )}
         </div>
 
-        {/* Booking Card */}
         <div>
           <div className="card-surface sticky top-24 p-6">
             <div className="flex items-baseline justify-between border-b border-slate-100 pb-4">

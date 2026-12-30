@@ -18,6 +18,10 @@ export const env = {
   DEFAULT_CURRENCY: (process.env.DEFAULT_CURRENCY || 'TND').toUpperCase(),
   FLIGHT_API_KEY: (process.env.FLIGHT_API_KEY || '').trim(),
   FLIGHT_API_URL: (process.env.FLIGHT_API_URL || '').trim(),
+  GOOGLE_PLACES_API_KEY: (process.env.GOOGLE_PLACES_API_KEY || process.env.GOOGLE_MAPS_API_KEY || '').trim(),
+  UNSPLASH_ACCESS_KEY: (process.env.UNSPLASH_ACCESS_KEY || '').trim(),
+  PEXELS_API_KEY: (process.env.PEXELS_API_KEY || '').trim(),
+  IMAGE_SEARCH_TIMEOUT_MS: Number(process.env.IMAGE_SEARCH_TIMEOUT_MS) || 12000,
   LLM_PROVIDER: (process.env.LLM_PROVIDER || 'gemini').toLowerCase(),
   LLM_API_KEY: (process.env.LLM_API_KEY || '').trim(),
   LLM_MODEL: (process.env.LLM_MODEL || '').trim(),
@@ -26,3 +30,13 @@ export const env = {
 };
 
 export const isLlmConfigured = () => Boolean(env.LLM_API_KEY);
+
+export const imageSearchProviders = () => {
+  const providers = [];
+  if (env.GOOGLE_PLACES_API_KEY) providers.push('google_places');
+  if (env.UNSPLASH_ACCESS_KEY) providers.push('unsplash');
+  if (env.PEXELS_API_KEY) providers.push('pexels');
+  return providers;
+};
+
+export const isImageSearchConfigured = () => imageSearchProviders().length > 0;

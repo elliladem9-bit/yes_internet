@@ -1,6 +1,5 @@
 import crypto from 'crypto';
 import { env } from '../config/env.js';
-import { Airline } from '../models/Airline.js';
 import { Flight } from '../models/Flight.js';
 import { FlightReservation } from '../models/FlightReservation.js';
 import { Payment } from '../models/Payment.js';

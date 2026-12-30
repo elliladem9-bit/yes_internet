@@ -84,7 +84,6 @@ export const RecommendationsPage = () => {
       </div>
 
       <div className="grid gap-8 lg:grid-cols-3">
-        {/* Form */}
         <form onSubmit={handleSubmit} className="card-surface space-y-4 p-6 lg:col-span-1">
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -232,7 +231,6 @@ export const RecommendationsPage = () => {
           </button>
         </form>
 
-        {/* Results */}
         <div className="space-y-6 lg:col-span-2">
           {error && <ErrorAlert message={error} />}
           {submitting && <Spinner />}
